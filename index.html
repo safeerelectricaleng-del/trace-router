@@ -35,9 +35,26 @@ button.b:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
 #msg{min-height:3em;margin:12px 0 0}
 details{margin-top:14px;background:var(--panel);border-radius:6px;padding:8px 12px}
 summary{cursor:pointer;font-weight:600}
+
+#splash{position:fixed;inset:0;background:#17352c;color:#e9e6d6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:99;padding:24px;text-align:center}
+#splash img{width:110px;height:110px;border-radius:24px}
+#splash h2{margin:0;font-size:2rem}
+#splash p{margin:0;color:#b9c7bf}
+#bar{width:min(260px,70vw);height:8px;border-radius:4px;background:#0f2720;overflow:hidden}
+#fill{height:100%;width:0;background:#f4d35e}
+#startbtn{display:none;font:inherit;font-size:1.15rem;padding:12px 32px;border-radius:8px;border:0;background:#d38b4e;color:#1b1208;font-weight:700;cursor:pointer}
+#startbtn:focus-visible{outline:3px solid #f4d35e;outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){#splash{transition:opacity .4s}}
 </style>
 </head>
 <body>
+<div id="splash">
+<img src="icon-192.png" alt="">
+<h2>Trace Router</h2>
+<p id="stext">Loading game...</p>
+<div id="bar"><div id="fill"></div></div>
+<button id="startbtn">Start playing</button>
+</div>
 <main>
 <h1>Trace Router</h1>
 <p class="sub">Route current from the source (S) to the load (L). Every cell is a resistor: fewer ohms means more voltage at the load.</p>
@@ -121,6 +138,12 @@ $('show').onclick=()=>{const cs=boardEl.children;bestPath.forEach(i=>cs[i].class
 const o=best-0;$('msg').textContent=`Optimal path (cyan) is ${o} Ω.`};
 $('next').onclick=()=>{level++;N=Math.min(5+level-1,10);build()};
 build();
+
+(function(){
+const f=document.getElementById('fill'),t=document.getElementById('stext'),b=document.getElementById('startbtn'),sp=document.getElementById('splash');
+let p=0;const iv=setInterval(()=>{p+=5;f.style.width=p+'%';if(p>=100){clearInterval(iv);t.textContent='Ready';document.getElementById('bar').style.display='none';b.style.display='block';b.focus()}},100);
+b.onclick=()=>{sp.style.opacity='0';setTimeout(()=>sp.remove(),400)};
+})();
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 </script>
 </body>
